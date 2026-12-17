@@ -1,4 +1,5 @@
 ﻿using System.Collections. Generic;
+using System.Linq.Expressions;
 int count = ReadCount();
 List<int> scores = new List<int>();
 int errors = 0;
@@ -58,6 +59,27 @@ else
     Console.WriteLine($"Среднее значение: {average}");
 }
 
+Console.WriteLine();
+Console.WriteLine("Введите индекс результата : ");
+try
+{
+    int index = int.Parse(Console.ReadLine() ?? "");
+    int value = GetScoreAt(scores, index);
+    Console.WriteLine($"Результат с индексом {index}: {value}");
+}
+catch (FormatException)
+{
+    Console.WriteLine("Ошибка: введите целое число");
+}
+catch (OverflowException)
+{
+    Console.WriteLine("Ошибка: число вне диапазона int");
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Недопустимый индекс");
+}
+
 
 //метод
 void AddScore(List<int> scores, int score)
@@ -92,4 +114,16 @@ int SumScores(List<int> scores)
         total += scores[i];
     }
     return total;
+}
+
+int GetScoreAt(List<int> scores, int index)
+{
+    if (index < 0 || index >= scores.Count)
+    {
+        throw new ArgumentOutOfRangeException(nameof(index));
+    }
+    else
+    {
+        return scores[index];
+    }
 }
